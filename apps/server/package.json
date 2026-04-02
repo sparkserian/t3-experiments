@@ -1,0 +1,53 @@
+{
+  "name": "t3experiments",
+  "version": "0.0.38",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sparkserian/t3experiments",
+    "directory": "apps/server"
+  },
+  "bin": {
+    "t3experiments": "./dist/index.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "bun run src/index.ts",
+    "build": "bun run scripts/cli.ts build",
+    "start": "node dist/index.mjs",
+    "prepare": "node ../../scripts/effect-language-service-prepare.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "^0.17.1",
+    "@anthropic-ai/claude-agent-sdk": "^0.2.77",
+    "@effect/platform-node": "catalog:",
+    "@effect/sql-sqlite-bun": "catalog:",
+    "@github/copilot": "1.0.7",
+    "@github/copilot-sdk": "0.1.32",
+    "@pierre/diffs": "^1.1.0-beta.16",
+    "effect": "catalog:",
+    "node-pty": "^1.1.0",
+    "open": "^10.1.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@effect/language-service": "catalog:",
+    "@effect/vitest": "catalog:",
+    "@t3experiments/contracts": "workspace:*",
+    "@t3experiments/shared": "workspace:*",
+    "@t3experiments/web": "workspace:*",
+    "@types/bun": "catalog:",
+    "@types/node": "catalog:",
+    "@types/ws": "^8.5.13",
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": "^22.13 || ^23.4 || >=24.10"
+  }
+}
